@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role assignment for elders or children.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["elder", "child"] },
+        "phone": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["uid", "name", "role", "phone", "avatar"]
+    },
+    "StatusLog": {
+      "title": "StatusLog",
+      "description": "Status logs representing safety report, discomfort notification, or voice messages sent by elder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "type": { "type": "string", "enum": ["safe", "discomfort", "voice", "sos"] },
+        "emoji": { "type": "string" },
+        "details": { "type": "string" },
+        "voiceUrl": { "type": "string" },
+        "sentTo": { "type": "string" }
+      },
+      "required": ["uid", "date", "time", "type", "emoji", "details", "sentTo"]
+    },
+    "HealthTask": {
+      "title": "HealthTask",
+      "description": "Daily health-related notifications/reminders assigned to an elder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "time": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "completedAt": { "type": "string" },
+        "reminderBy": { "type": "string" },
+        "dateString": { "type": "string" }
+      },
+      "required": ["id", "uid", "title", "subtitle", "time", "completed", "reminderBy", "dateString"]
+    },
+    "AssistanceRequest": {
+      "title": "AssistanceRequest",
+      "description": "Active remote assistance and calling/fencing request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "targetName": { "type": "string" },
+        "status": { "type": "string", "enum": ["calling", "active", "cancelled", "resolved"] },
+        "timestamp": { "type": "number" },
+        "currentStep": { "type": "string" },
+        "fontSize": { "type": "number" }
+      },
+      "required": ["id", "uid", "targetUid", "targetName", "status", "timestamp"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "A dynamic family member profile registered under an elder user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "elderUid": { "type": "string" },
+        "name": { "type": "string" },
+        "relationship": { "type": "string" },
+        "phone": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["id", "elderUid", "name", "relationship", "phone", "avatar"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Root collection storing registered system users (elder/child profiles)."
+    },
+    "/status_logs/{logId}": {
+      "schema": "StatusLog",
+      "description": "Root collection storing elders status and activity logs."
+    },
+    "/health_tasks/{taskId}": {
+      "schema": "HealthTask",
+      "description": "Root collection holding elders health and medication reminders schedule."
+    },
+    "/assistance_requests/{requestId}": {
+      "schema": "AssistanceRequest",
+      "description": "Root collection matching live tele-remote and screen pointer assistance calls."
+    },
+    "/family_members/{memberId}": {
+      "schema": "FamilyMember",
+      "description": "Root collection registering and mapping fast contact circles for the elderly."
+    }
+  }
+}

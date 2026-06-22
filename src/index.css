@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
+  
+  /* Brand colors */
+  --color-primary: #006a65;
+  --color-primary-container: #2ca7a0;
+  --color-secondary: #8a5010;
+  --color-secondary-container: #fdb16a;
+  --color-tertiary: #b5251f;
+  --color-tertiary-container: #ff6254;
+  --color-background-warm: #fff8f3;
+  --color-surface-warm: #fff8f3;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #fff2e1;
+  --color-surface-high: #f3e6d6;
+  --color-surface-highest: #ede1d0;
+  --color-on-surface: #211b11;
+  --color-on-surface-variant: #3d4948;
+  --color-outline: #6d7a78;
+  --color-outline-variant: #bcc9c7;
+  --color-error-brand: #ba1a1a;
+  --color-error-container: #ffdad6;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background-warm);
+  color: var(--color-on-surface);
+  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Animations */
+@keyframes mic-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.mic-ripple {
+  animation: mic-ripple 2s infinite ease-out;
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(44, 167, 160, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(44, 167, 160, 0);
+  }
+}
+
+.pulse-ring-active {
+  animation: pulse-gentle 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(255, 98, 84, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255, 98, 84, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 98, 84, 0); }
+}
+
+.sos-ring-active {
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes sos-alert-flash {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+@keyframes sos-alert-ring {
+  0% { transform: scale(0.75); opacity: 0.75; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.sos-alert-flash {
+  animation: sos-alert-flash 0.8s infinite;
+}
+
+.sos-alert-ring {
+  animation: sos-alert-ring 1.5s infinite ease-out;
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Slide in transitions */
+.slide-enter {
+  opacity: 0;
+  transform: translateX(100%);
+}
+.slide-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Phone Simulator Overrides for Dual-Screen test */
+.phone-simulator {
+  transform: translate(0, 0) !important;
+  perspective: 1000px;
+}
+
+.phone-simulator .min-h-screen {
+  min-height: 100% !important;
+  height: 100% !important;
+}
+
+.phone-simulator .fixed {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.phone-simulator .bottom-0 {
+  bottom: 0 !important;
+}
+
+/*
+ * Elder accessibility font sizing.
+ * Scale only text utilities, never the whole screen. This keeps cards, grids,
+ * buttons and the phone viewport at their original width so larger text wraps
+ * vertically instead of being clipped off the right edge.
+ */
+.elder-font-scaled {
+  --elder-font-scale: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.elder-font-level-0 { --elder-font-scale: 0.9; }
+.elder-font-level-1 { --elder-font-scale: 0.95; }
+.elder-font-level-2 { --elder-font-scale: 1; }
+.elder-font-level-3 { --elder-font-scale: 1.08; }
+.elder-font-level-4 { --elder-font-scale: 1.16; }
+
+.elder-font-scaled .text-xs {
+  font-size: calc(0.75rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-sm {
+  font-size: calc(0.875rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-base {
+  font-size: calc(1rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-lg {
+  font-size: calc(1.125rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-xl {
+  font-size: calc(1.25rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-2xl {
+  font-size: calc(1.5rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-3xl {
+  font-size: calc(1.875rem * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-\[9px\] {
+  font-size: calc(9px * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-\[10px\] {
+  font-size: calc(10px * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-\[11px\] {
+  font-size: calc(11px * var(--elder-font-scale)) !important;
+}
+
+.elder-font-scaled .text-\[15px\] {
+  font-size: calc(15px * var(--elder-font-scale)) !important;
+}

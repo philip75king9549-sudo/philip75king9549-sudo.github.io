@@ -1,0 +1,6 @@
+{
+  "name": "安声",
+  "description": "安声（AnSheng）是一款端对端智能老年守护级应用，具备长辈日常报平安、声音留言、快捷状态上报、日常健康打卡和紧急求助功能，同时支持双端互动体验。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

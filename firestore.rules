@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Users Collection Rules ---
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update: if isValidId(userId) && isValidUser(request.resource.data);
+      allow delete: if true;
+    }
+
+    function isValidUser(data) {
+      return data.uid is string && 
+             data.name is string && data.name.size() <= 100 &&
+             data.role is string && (data.role == 'elder' || data.role == 'child') &&
+             data.phone is string && data.phone.size() <= 30 &&
+             data.avatar is string && data.avatar.size() <= 1000;
+    }
+
+    // --- Family Members Collection Rules ---
+    match /family_members/{memberId} {
+      allow read: if true;
+      allow create: if isValidId(memberId) && isValidFamilyMember(request.resource.data);
+      allow update: if isValidFamilyMember(request.resource.data);
+      allow delete: if true;
+    }
+
+    function isValidFamilyMember(data) {
+      return data.id is string &&
+             data.elderUid is string &&
+             data.name is string && data.name.size() <= 100 &&
+             data.relationship is string && data.relationship.size() <= 100 &&
+             data.phone is string && data.phone.size() <= 30 &&
+             data.avatar is string && data.avatar.size() <= 1000;
+    }
+
+    // --- Status Logs Collection ---
+    match /status_logs/{logId} {
+      allow read: if true;
+      allow create: if isValidStatusLog(request.resource.data);
+      allow update: if isValidStatusLog(request.resource.data);
+      allow delete: if true;
+    }
+
+    function isValidStatusLog(data) {
+      return data.uid is string &&
+             data.date is string && data.date.size() <= 50 &&
+             data.time is string && data.time.size() <= 50 &&
+             data.type is string && (data.type == 'safe' || data.type == 'discomfort' || data.type == 'voice' || data.type == 'sos') &&
+             data.emoji is string && data.emoji.size() <= 20 &&
+             data.details is string && data.details.size() <= 2000 &&
+             (!('voiceUrl' in data) || (data.voiceUrl is string && data.voiceUrl.size() <= 1000));
+    }
+
+    // --- Health Tasks Collection ---
+    match /health_tasks/{taskId} {
+      allow read: if true;
+      allow create: if isValidId(taskId) && isValidHealthTask(request.resource.data);
+      allow update: if isValidHealthTask(request.resource.data);
+      allow delete: if true;
+    }
+
+    function isValidHealthTask(data) {
+      return data.id is string &&
+             data.uid is string &&
+             data.title is string && data.title.size() <= 200 &&
+             data.subtitle is string && data.subtitle.size() <= 500 &&
+             data.time is string && data.time.size() <= 50 &&
+             data.completed is bool &&
+             data.reminderBy is string && data.reminderBy.size() <= 100 &&
+             data.dateString is string && data.dateString.size() <= 50 &&
+             (!('completedAt' in data) || data.completedAt == null || (data.completedAt is string && data.completedAt.size() <= 50));
+    }
+
+    // --- Assistance Requests Collection ---
+    match /assistance_requests/{requestId} {
+      allow read: if true;
+      allow create: if isValidId(requestId) && isValidAssistanceRequest(request.resource.data);
+      allow update: if (
+        isValidAssistanceRequest(request.resource.data) || 
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && request.resource.data.status in ['calling', 'active', 'cancelled', 'resolved']) ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentStep', 'fontSize']))
+      );
+      allow delete: if true;
+    }
+
+    function isValidAssistanceRequest(data) {
+      return data.id is string &&
+             data.uid is string &&
+             data.targetUid is string &&
+             data.targetName is string && data.targetName.size() <= 100 &&
+             data.status is string && (data.status == 'calling' || data.status == 'active' || data.status == 'cancelled' || data.status == 'resolved') &&
+             data.timestamp is number &&
+             (!('currentStep' in data) || (data.currentStep is string && data.currentStep.size() <= 100)) &&
+             (!('fontSize' in data) || (data.fontSize is number));
+    }
+
+  }
+}
